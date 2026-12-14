@@ -31,7 +31,7 @@ export default function Header() {
 
       {titles[pathname] !== "Dashboard" && (
         <select
-          className="rounded-md border border-zinc-500 shadow-sm shadow-emerald-500 px-3 py-2"
+          className="rounded-md border border-zinc-500 shadow-sm shadow-emerald-500 px-3 py-2 text-emerald-500"
           value={pathname}
           onChange={handleNavigation}
         >
