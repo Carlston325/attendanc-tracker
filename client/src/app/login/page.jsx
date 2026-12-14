@@ -9,8 +9,10 @@ export default function RegisterPage() {
           <p className="text-sm font-semibold text-emerald-700">
             Attendance Tracker
           </p>
-          <h1 className="mt-2 text-3xl font-bold text-zinc-950">Sign in</h1>
-          <p className="mt-2 text-sm text-zinc-600">Sign in</p>
+          <h1 className="mt-2 text-3xl font-bold text-zinc-950">
+            Sign in to access your account
+          </h1>
+          <p className="mt-2 text-sm text-zinc-600">Sign in.</p>
         </div>
 
         <Form className="rounded-lg border border-zinc-200 bg-white p-6 shadow-sm">
