@@ -1,40 +1,4 @@
-const members = [
-  {
-    id: 0,
-    firstName: "Member1",
-    lastName: "Doe",
-    email: "member1.doe@example.com",
-    phone: "123-456-7890",
-    memberNumber: "M001",
-    joinedDate: new Date("2023-01-01"),
-    createdAt: new Date(),
-    updatedAt: new Date(),
-  },
-  {
-    id: 1,
-    firstName: "Member2",
-    lastName: "Doe",
-    email: "member2.doe@example.com",
-    phone: "123-456-7890",
-    memberNumber: "M002",
-    joinedDate: new Date("2023-02-01"),
-    createdAt: new Date(),
-    updatedAt: new Date(),
-  },
-  {
-    id: 2,
-    firstName: "Member3",
-    lastName: "Doe",
-    email: "member3.doe@example.com",
-    phone: "123-456-7890",
-    memberNumber: "M003",
-    joinedDate: new Date("2023-03-01"),
-    createdAt: new Date(),
-    updatedAt: new Date(),
-  },
-];
-
-const users = [
+export const users = [
   {
     id: 0,
     firstName: "User1",
@@ -70,7 +34,37 @@ const users = [
   },
 ];
 
-const attendanceSessions = [
+export const members = [
+  {
+    id: 0,
+    firstName: "Member1",
+    lastName: "Doe",
+    email: "member1.doe@example.com",
+    phone: "123-456-7890",
+    memberNumber: "M001",
+    joinedDate: new Date("2023-01-01"),
+  },
+  {
+    id: 1,
+    firstName: "Member2",
+    lastName: "Doe",
+    email: "member2.doe@example.com",
+    phone: "123-456-7890",
+    memberNumber: "M002",
+    joinedDate: new Date("2023-02-01"),
+  },
+  {
+    id: 2,
+    firstName: "Member3",
+    lastName: "Doe",
+    email: "member3.doe@example.com",
+    phone: "123-456-7890",
+    memberNumber: "M003",
+    joinedDate: new Date("2023-03-01"),
+  },
+];
+
+export const attendanceSessions = [
   {
     id: 0,
     name: "Session 1",
@@ -82,28 +76,171 @@ const attendanceSessions = [
     id: 1,
     name: "Session 2",
     date: new Date("2023-02-01"),
-    startTime: "14:00",
-    endTime: "15:00",
+    startTime: "09:00",
+    endTime: "10:00",
+  },
+  {
+    id: 2,
+    name: "Session 3",
+    date: new Date("2023-03-01"),
+    startTime: "09:00",
+    endTime: "10:00",
+  },
+  {
+    id: 3,
+    name: "Session 4",
+    date: new Date("2023-04-01"),
+    startTime: "09:00",
+    endTime: "10:00",
+  },
+  {
+    id: 4,
+    name: "Session 5",
+    date: new Date("2023-05-01"),
+    startTime: "09:00",
+    endTime: "10:00",
+  },
+  {
+    id: 5,
+    name: "Session 6",
+    date: new Date("2023-06-01"),
+    startTime: "09:00",
+    endTime: "10:00",
+  },
+  {
+    id: 6,
+    name: "Session 7",
+    date: new Date("2023-07-01"),
+    startTime: "09:00",
+    endTime: "10:00",
   },
 ];
 
-const attendanceRecords = [
+export const attendanceRecords = [
   {
     id: 0,
+    sessionId: 0,
     memberId: 0,
-    date: new Date("2023-01-01"),
     status: "present",
   },
   {
     id: 1,
+    sessionId: 0,
     memberId: 1,
-    date: new Date("2023-02-01"),
-    status: "absent",
+    status: "present",
   },
   {
     id: 2,
+    sessionId: 0,
     memberId: 2,
-    date: new Date("2023-03-01"),
+    status: "present",
+  },
+  {
+    id: 3,
+    sessionId: 1,
+    memberId: 0,
+    status: "absent",
+  },
+  {
+    id: 4,
+    sessionId: 1,
+    memberId: 1,
+    status: "absent",
+  },
+  {
+    id: 5,
+    sessionId: 1,
+    memberId: 2,
+    status: "absent",
+  },
+  {
+    id: 6,
+    sessionId: 2,
+    memberId: 0,
     status: "late",
+  },
+  {
+    id: 7,
+    sessionId: 2,
+    memberId: 1,
+    status: "late",
+  },
+  {
+    id: 8,
+    sessionId: 2,
+    memberId: 2,
+    status: "late",
+  },
+  {
+    id: 9,
+    sessionId: 3,
+    memberId: 0,
+    status: "present",
+  },
+  {
+    id: 10,
+    sessionId: 3,
+    memberId: 1,
+    status: "present",
+  },
+  {
+    id: 11,
+    sessionId: 3,
+    memberId: 2,
+    status: "present",
+  },
+  {
+    id: 12,
+    sessionId: 4,
+    memberId: 0,
+    status: "absent",
+  },
+  {
+    id: 13,
+    sessionId: 4,
+    memberId: 1,
+    status: "present",
+  },
+  {
+    id: 14,
+    sessionId: 4,
+    memberId: 2,
+    status: "absent",
+  },
+  {
+    id: 15,
+    sessionId: 5,
+    memberId: 0,
+    status: "late",
+  },
+  {
+    id: 16,
+    sessionId: 5,
+    memberId: 1,
+    status: "present",
+  },
+  {
+    id: 17,
+    sessionId: 5,
+    memberId: 2,
+    status: "present",
+  },
+  {
+    id: 18,
+    sessionId: 6,
+    memberId: 0,
+    status: "late",
+  },
+  {
+    id: 19,
+    sessionId: 6,
+    memberId: 1,
+    status: "late",
+  },
+  {
+    id: 20,
+    sessionId: 6,
+    memberId: 2,
+    status: "present",
   },
 ];

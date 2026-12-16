@@ -24,3 +24,22 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+h2 {
+  font-size: 28px;
+}
+
+h3 {
+  font-size: 22px;
+}
+
+p {
+  font-size: 18px;
+}
+
+/* 
+IMPORTANT COLOURS:
+- Emerald Green (600): #10B981 (used for text buttons, highlights, and accents)
+- White: #FFFFFF (used for border backgrounds and text)
+- Dark Gray (zinc-500): #171717 (used for backgrounds)
+- Dark Gray (zinc-900): #a4f4cf (used for text and accents)
+*/

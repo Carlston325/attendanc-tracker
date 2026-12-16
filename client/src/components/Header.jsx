@@ -25,7 +25,7 @@ export default function Header() {
 
   return (
     <header className="flex items-center justify-between border-b p-4">
-      <h1 className="text-3xl text-shadow-sm/100 text-shadow-emerald-500 font-bold max-sm:text-xl font-mono">
+      <h1 className="text-5xl text-shadow-sm/100 text-shadow-emerald-500 font-bold max-sm:text-xl font-mono">
         {titles[pathname] || "Attendance Tracker"}
       </h1>
 
@@ -49,6 +49,9 @@ export default function Header() {
           </option>
           <option className="text-black" value="/reports">
             Reports
+          </option>
+          <option className="text-black" value="/users">
+            Profile
           </option>
         </select>
       )}
