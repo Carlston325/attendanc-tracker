@@ -22,9 +22,14 @@ const navigation = [
 const totalMembers = members.length;
 //// Attendance
 const lastSessionId = attendanceSessions.length - 1;
-const getRecordBySession = attendanceRecords.filter(
-  (record) => lastSessionId === record.sessionId,
-);
+const sessionAttendance = attendanceRecords
+  .filter((record) => record.sessionId === lastSessionId)
+  .filter((record) => {
+    if (record.status === "present" || record.status === "late") {
+      return record;
+    }
+  }).length;
+
 //// Attendance Rate(%)
 ///// Formula: (members * sessions) = slots --> (attended/slots)*100
 const getAttendanceSlots = totalMembers * attendanceSessions.length;
@@ -103,7 +108,7 @@ export default function Home() {
               */}
               <div>
                 <p>
-                  {getRecordBySession.length}/{members.length}
+                  {sessionAttendance}/{members.length}
                 </p>
               </div>
             </div>

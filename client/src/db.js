@@ -145,7 +145,7 @@ export const attendanceRecords = [
     id: 4,
     sessionId: 1,
     memberId: 1,
-    status: "absent",
+    status: "late",
   },
   {
     id: 5,
@@ -235,7 +235,7 @@ export const attendanceRecords = [
     id: 19,
     sessionId: 6,
     memberId: 1,
-    status: "late",
+    status: "absent",
   },
   {
     id: 20,
