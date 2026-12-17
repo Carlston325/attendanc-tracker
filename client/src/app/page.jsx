@@ -22,8 +22,8 @@ const navigation = [
 const totalMembers = members.length;
 //// Attendance
 ////// User chooses session.
-// -> Check year input from user
-// -> Give All session from that year
+// -> Check year input from user (DONE)
+// -> Give all the sessions from that year for selection (Working)
 // -> Get users input of session
 // -> get session by attendanceSessions.name
 const getSessionId = attendanceSessions.length - 1;
@@ -36,6 +36,11 @@ const sessionAttendance = attendanceRecords
   }).length;
 
 const sessionName = "Session 7";
+
+//year
+const eachSessionYear = [
+  ...new Set(attendanceSessions.map((session) => session.date.getFullYear())),
+];
 
 //// Attendance Rate(%)
 ///// Formula: (members * sessions) = slots --> (attended/slots)*100
@@ -69,6 +74,8 @@ const attendanceData = recentSessions.map((session) => {
 });
 
 export default function Home() {
+  // console.log(eachSessionYear);
+
   return (
     <main className="gap-6 flex flex-1 w-full items-center justify-between py-20 px-14 bg-white dark:bg-black sm:items-start">
       <div className="w-1/5 flex flex-col p-4 border-2 border-zinc-500 h-screen bg-zinc-900">
@@ -106,7 +113,10 @@ export default function Home() {
               </div>
             </div>
             <div className="w-full bg-white text-zinc-900 font-bold text-center text-2xl p-8 border-2 rounded-2xl border-zinc-500">
-              <h3>Attendance: {sessionName}</h3>
+              <h3>
+                Attendance:{" "}
+                <span className="text-xl text-emerald-600">{sessionName}</span>
+              </h3>
               {/* 
                 FEATURE (Create branch): 
                 - Be able to change session 
@@ -114,6 +124,18 @@ export default function Home() {
                 Map the remaining according to year (keeps it to 12 sessions)
               */}
               <div>
+                <select placeholder="year">
+                  {eachSessionYear.map((year) => {
+                    return (
+                      <option key={year} value={year}>
+                        {year}
+                      </option>
+                    );
+                  })}
+                </select>
+                <select>
+                  <option>{/* Session by year slected ny user */}</option>
+                </select>
                 <p>
                   {sessionAttendance}/{members.length}
                 </p>
