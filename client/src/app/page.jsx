@@ -21,14 +21,21 @@ const navigation = [
 //// Total Members
 const totalMembers = members.length;
 //// Attendance
-const lastSessionId = attendanceSessions.length - 1;
+////// User chooses session.
+// -> Check year input from user
+// -> Give All session from that year
+// -> Get users input of session
+// -> get session by attendanceSessions.name
+const getSessionId = attendanceSessions.length - 1;
 const sessionAttendance = attendanceRecords
-  .filter((record) => record.sessionId === lastSessionId)
+  .filter((record) => record.sessionId === getSessionId)
   .filter((record) => {
     if (record.status === "present" || record.status === "late") {
       return record;
     }
   }).length;
+
+const sessionName = "Session 7";
 
 //// Attendance Rate(%)
 ///// Formula: (members * sessions) = slots --> (attended/slots)*100
@@ -99,7 +106,7 @@ export default function Home() {
               </div>
             </div>
             <div className="w-full bg-white text-zinc-900 font-bold text-center text-2xl p-8 border-2 rounded-2xl border-zinc-500">
-              <h3>Attendance: Last Session</h3>
+              <h3>Attendance: {sessionName}</h3>
               {/* 
                 FEATURE (Create branch): 
                 - Be able to change session 
