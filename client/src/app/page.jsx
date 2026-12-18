@@ -3,6 +3,8 @@ import { attendanceRecords, attendanceSessions, members } from "@/db";
 //components
 import AttendanceChart from "@/components/AttendanceChart";
 import Link from "next/link";
+//util
+import DashboardMemberData from "@/components/DashboardMemberData";
 //svg
 import BookIcon from "@mui/icons-material/Book";
 import AssessmentIcon from "@mui/icons-material/Assessment";
@@ -17,32 +19,9 @@ const navigation = [
   { name: "Profile", href: "/users", svg: <AccountCircleIcon /> },
 ];
 
-//Member Data
+//// Attendance Rate(%)
 //// Total Members
 const totalMembers = members.length;
-//// Attendance
-////// User chooses session.
-// -> Check year input from user (DONE)
-// -> Give all the sessions from that year for selection (Working)
-// -> Get users input of session
-// -> get session by attendanceSessions.name
-const getSessionId = attendanceSessions.length - 1;
-const sessionAttendance = attendanceRecords
-  .filter((record) => record.sessionId === getSessionId)
-  .filter((record) => {
-    if (record.status === "present" || record.status === "late") {
-      return record;
-    }
-  }).length;
-
-const sessionName = "Session 7";
-
-//year
-const eachSessionYear = [
-  ...new Set(attendanceSessions.map((session) => session.date.getFullYear())),
-];
-
-//// Attendance Rate(%)
 ///// Formula: (members * sessions) = slots --> (attended/slots)*100
 const getAttendanceSlots = totalMembers * attendanceSessions.length;
 const getAttended = attendanceRecords.filter((record) => {
@@ -74,8 +53,6 @@ const attendanceData = recentSessions.map((session) => {
 });
 
 export default function Home() {
-  // console.log(eachSessionYear);
-
   return (
     <main className="gap-6 flex flex-1 w-full items-center justify-between py-20 px-14 bg-white dark:bg-black sm:items-start">
       <div className="w-1/5 flex flex-col p-4 border-2 border-zinc-500 h-screen bg-zinc-900">
@@ -106,52 +83,11 @@ export default function Home() {
           */}
 
           <div className="grid grid-cols-3 grid-row-2 gap-4">
-            <div className="w-full bg-white text-zinc-900 font-bold text-center text-2xl p-8 border-2 rounded-2xl border-zinc-500">
-              <h3>Total Members</h3>
-              <div>
-                <p className="font-bold">{totalMembers}</p>
-              </div>
-            </div>
-            <div className="w-full bg-white text-zinc-900 font-bold text-center text-2xl p-8 border-2 rounded-2xl border-zinc-500">
-              <h3>
-                Attendance:{" "}
-                <span className="text-xl text-emerald-600">{sessionName}</span>
-              </h3>
-              {/* 
-                FEATURE (Create branch): 
-                - Be able to change session 
-                (Last Session === most recent [session.length - 1])
-                Map the remaining according to year (keeps it to 12 sessions)
-              */}
-              <div>
-                <select placeholder="year">
-                  {eachSessionYear.map((year) => {
-                    return (
-                      <option key={year} value={year}>
-                        {year}
-                      </option>
-                    );
-                  })}
-                </select>
-                <select>
-                  <option>{/* Session by year slected ny user */}</option>
-                </select>
-                <p>
-                  {sessionAttendance}/{members.length}
-                </p>
-              </div>
-            </div>
-            <div className="w-full bg-white text-zinc-900 font-bold text-center text-2xl p-8 border-2 rounded-2xl border-zinc-500">
-              <h3>Attendance Rate</h3>
-              <div>
-                <p>{getPercentage}%</p>
-              </div>
-            </div>
-            <div className="w-full bg-white text-zinc-900 font-bold text-center text-2xl p-8 border-2 rounded-2xl border-zinc-500"></div>
+            <DashboardMemberData />
           </div>
         </div>
+        {/* ATTENDANCE OVERVIEW */}
         <div>
-          {/* Chart or graph showing attendance trends */}
           <AttendanceChart data={attendanceData} />
         </div>
         <div>
