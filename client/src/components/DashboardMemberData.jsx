@@ -106,7 +106,8 @@ export default function DashboardMemberData() {
           <p>{getPercentage}%</p>
         </div>
       </div>
-      <div className="w-full h-full py-5 px-4 col-span-3 bg-white text-zinc-900 font-bold text-center text-2xl border-2 rounded-2xl border-zinc-500"></div>
+      {/* TO BE ADDED */}
+      {/* <div className="w-full h-full py-5 px-4 col-span-3 bg-white text-zinc-900 font-bold text-center text-2xl border-2 rounded-2xl border-zinc-500"></div> */}
     </>
   );
 }

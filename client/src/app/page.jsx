@@ -20,18 +20,6 @@ const navigation = [
   { name: "Profile", href: "/users", svg: <AccountCircleIcon /> },
 ];
 
-//// Attendance Rate(%)
-//// Total Members
-const totalMembers = members.length;
-///// Formula: (members * sessions) = slots --> (attended/slots)*100
-const getAttendanceSlots = totalMembers * attendanceSessions.length;
-const getAttended = attendanceRecords.filter((record) => {
-  if (record.status === "present" || record.status === "late") {
-    return record;
-  }
-}).length;
-const getPercentage = Math.floor((getAttended / getAttendanceSlots) * 100);
-
 // Attendace Overview
 const recentSessions = [...attendanceSessions]
   .sort((first, second) => second.date - first.date)
@@ -53,7 +41,27 @@ const attendanceData = recentSessions.map((session) => {
   };
 });
 
+// Recent Session Attendance
+const dayNames = [
+  "Sunday",
+  "Monday",
+  "Tuesday",
+  "Wednesday",
+  "Thursday",
+  "Friday",
+  "Saturday",
+];
+const latestSession = [...attendanceSessions].sort(
+  (first, second) => second.date - first.date,
+)[0];
+const recentSession = attendanceRecords.filter((record) => {
+  const data = record.sessionId === latestSession.id;
+  return data;
+});
+
 export default function Home() {
+  console.log(recentSession);
+
   return (
     <main className="gap-6 flex flex-1 w-full items-center justify-between py-20 px-14 bg-white dark:bg-black sm:items-start">
       <div className="w-1/5 flex flex-col p-4 border-2 border-zinc-500 h-screen bg-zinc-900">
@@ -70,19 +78,11 @@ export default function Home() {
         </nav>
       </div>
       <div className="w-4/5 h-screen p-4 pt-0 flex flex-col gap-4 justify-between overflow-y-auto">
+        {/* MEMBER DATA */}
         <div className="h-full flex flex-col">
           <h2 className="text-emerald-600 font-bold mb-4 text-center ">
             Member Data
           </h2>
-
-          {/* 
-            FEATURE (Create branch): 
-            - Have a dropdown to select values like max, 6 months, 
-              3 months, 1 month, 1 week.
-            - Allow's to see data from various ranges.
-            - Have to edit code to calculate accordingly to the values.
-          */}
-
           <div className="w-full h-full mb-10 p-5 grid grid-cols-3 grid-row-3 gap-2 items-center">
             <DashboardMemberData />
           </div>
@@ -91,14 +91,68 @@ export default function Home() {
         <div>
           <AttendanceChart data={attendanceData} />
         </div>
-        <div>
-          <h2 className="text-emerald-600 font-bold mb-4 text-center">
-            Last Session Attendance
-          </h2>
-          <div>
-            <DashboardRecentAttendance />
-            {/* forEach here showing recent attendance records (first 5 with a show more... to expand) */}
-          </div>
+        {/* RECENT SESSION ATTENDANCE */}
+        <div className="w-full">
+          <table className="w-full">
+            <caption className="text-3xl text-emerald-600 font-bold mb-4 text-center">
+              Last Session Attendance
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Member</th>
+                <th scope="col">Session</th>
+                <th scope="col">Time</th>
+                <th scope="col">Attendance</th>
+                <th scope="col">Date</th>
+              </tr>
+            </thead>
+            <tbody>
+              {recentSession.map((session) => {
+                return (
+                  <>
+                    <tr>
+                      <th key={"member" + session.id} scope="row">
+                        {members[session.memberId].firstName}
+                      </th>
+                      <td key={"session" + session.id}>
+                        {attendanceSessions[session.sessionId].name}
+                      </td>
+                      <td key={"time" + session.id}>
+                        {attendanceSessions[session.sessionId].startTime} -
+                        {attendanceSessions[session.sessionId].endTime}
+                      </td>
+                      <td key={"attendance" + session.id}>{session.status}</td>
+                      <td key={"date" + session.id}>
+                        {
+                          dayNames[
+                            JSON.stringify(
+                              attendanceSessions[
+                                session.sessionId
+                              ].date.getDay(),
+                            )
+                          ]
+                        }{" "}
+                        |
+                        {JSON.stringify(
+                          attendanceSessions[session.sessionId].date.getDate(),
+                        )}
+                        /
+                        {JSON.stringify(
+                          attendanceSessions[session.sessionId].date.getMonth(),
+                        )}
+                        /
+                        {JSON.stringify(
+                          attendanceSessions[
+                            session.sessionId
+                          ].date.getFullYear(),
+                        )}
+                      </td>
+                    </tr>
+                  </>
+                );
+              })}
+            </tbody>
+          </table>
         </div>
       </div>
     </main>
