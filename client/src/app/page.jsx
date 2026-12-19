@@ -68,9 +68,9 @@ export default function Home() {
           ))}
         </nav>
       </div>
-      <div className="w-4/5 h-screen p-4 flex flex-col gap-4 justify-between overflow-y-auto">
-        <div>
-          <h2 className="text-emerald-600 font-bold mb-4 text-center">
+      <div className="w-4/5 h-screen p-4 pt-0 flex flex-col gap-4 justify-between overflow-y-auto">
+        <div className="h-full flex flex-col">
+          <h2 className="text-emerald-600 font-bold mb-4 text-center ">
             Member Data
           </h2>
 
@@ -82,7 +82,7 @@ export default function Home() {
             - Have to edit code to calculate accordingly to the values.
           */}
 
-          <div className="grid grid-cols-3 grid-row-2 gap-4">
+          <div className="w-full h-full mb-10 p-5 grid grid-cols-3 grid-row-3 gap-2 items-center">
             <DashboardMemberData />
           </div>
         </div>
