@@ -1,45 +1,40 @@
 "use client";
-{
-  /* 
-                FEATURE (Create branch): 
-                - Be able to change session 
-                (Last Session === most recent [session.length - 1])
-                Map the remaining according to year (keeps it to 12 sessions)
-              */
-}
-import { useEffect, useState } from "react";
+import { useEffect, useEffectEvent, useState } from "react";
 // db
 import { attendanceRecords, attendanceSessions, members } from "@/db";
 
 export default function DashboardMemberData() {
   //Member Data
   //// Attendance part 1
-  ////// User chooses session.
-  // -> Check year input from user (DONE)
-  // -> Give all the sessions from that year for selection (DONE)
-  // -> Get users input of session (In progress)
-  // -> get session by attendanceSessions.name
   const userSelectsYears = [
     ...new Set(attendanceSessions.map((session) => session.date.getFullYear())),
   ];
   //Attendance part 2
   const [sessionYear, setSessionYear] = useState(new Date().getFullYear());
-  const handleChange = (e) => {
+  const handleYearChange = (e) => {
     setSessionYear(Number(e.target.value));
   };
   const getSessionOptions = attendanceSessions.filter((session) => {
     if (session.date.getFullYear() === sessionYear) {
-      console.log([{ id: session.id, name: session.name }]);
       return [{ id: session.id, name: session.name }];
     }
   });
   //Attendance part 3
-  //Pass session id (session selected by user) to get attendance and display
-  const getSessionId = attendanceSessions.length - 1;
+  const [sessionName, setSessionName] = useState(
+    attendanceSessions[attendanceSessions.length - 1].name,
+  );
+  function handleSessionChange(e) {
+    setSessionName(e.target.value);
+  }
+  const passId = attendanceSessions.findIndex(
+    (session) => session.name === sessionName,
+  );
   const sessionAttendance = attendanceRecords
-    .filter((record) => record.sessionId === getSessionId)
+    .filter((record) => record.sessionId === passId)
     .filter((record) => {
       if (record.status === "present" || record.status === "late") {
+        console.log(record);
+
         return record;
       }
     }).length;
@@ -65,13 +60,13 @@ export default function DashboardMemberData() {
       <div className="w-full bg-white text-zinc-900 font-bold text-center text-2xl p-8 border-2 rounded-2xl border-zinc-500">
         <h3>
           Attendance:{" "}
-          {/* <span className="text-xl text-emerald-600">{sessionName}</span> */}
+          <span className="text-xl text-emerald-600">{sessionName}</span>
         </h3>
         <div>
           <select
             placeholder="year"
             value={sessionYear}
-            onChange={handleChange}
+            onChange={handleYearChange}
           >
             {userSelectsYears.map((year) => {
               return (
@@ -81,7 +76,11 @@ export default function DashboardMemberData() {
               );
             })}
           </select>
-          <select placeholder="Select a year">
+          <select
+            placeholder="Select a year"
+            value={sessionName}
+            onChange={handleSessionChange}
+          >
             {getSessionOptions.map((x) => {
               return (
                 <option key={x.id} value={x.name}>
