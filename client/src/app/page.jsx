@@ -3,6 +3,7 @@ import { attendanceRecords, attendanceSessions, members } from "@/db";
 //components
 import AttendanceChart from "@/components/AttendanceChart";
 import Link from "next/link";
+import DashboardRecentAttendance from "@/components/DashboardRecentAttendance";
 //svg
 import BookIcon from "@mui/icons-material/Book";
 import AssessmentIcon from "@mui/icons-material/Assessment";
@@ -134,9 +135,10 @@ export default function Home() {
         </div>
         <div>
           <h2 className="text-emerald-600 font-bold mb-4 text-center">
-            Recent Attendance
+            Last Session Attendance
           </h2>
           <div>
+            <DashboardRecentAttendance />
             {/* forEach here showing recent attendance records (first 5 with a show more... to expand) */}
           </div>
         </div>
