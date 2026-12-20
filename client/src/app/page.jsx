@@ -60,8 +60,6 @@ const recentSession = attendanceRecords.filter((record) => {
 });
 
 export default function Home() {
-  console.log(recentSession);
-
   return (
     <main className="gap-6 flex flex-1 w-full items-center justify-between py-20 px-14 bg-white dark:bg-black sm:items-start">
       <div className="w-1/5 flex flex-col p-4 border-2 border-zinc-500 h-screen bg-zinc-900">
@@ -109,46 +107,42 @@ export default function Home() {
             <tbody>
               {recentSession.map((session) => {
                 return (
-                  <>
-                    <tr>
-                      <th key={"member" + session.id} scope="row">
-                        {members[session.memberId].firstName}
-                      </th>
-                      <td key={"session" + session.id}>
-                        {attendanceSessions[session.sessionId].name}
-                      </td>
-                      <td key={"time" + session.id}>
-                        {attendanceSessions[session.sessionId].startTime} -
-                        {attendanceSessions[session.sessionId].endTime}
-                      </td>
-                      <td key={"attendance" + session.id}>{session.status}</td>
-                      <td key={"date" + session.id}>
-                        {
-                          dayNames[
-                            JSON.stringify(
-                              attendanceSessions[
-                                session.sessionId
-                              ].date.getDay(),
-                            )
-                          ]
-                        }{" "}
-                        |
-                        {JSON.stringify(
-                          attendanceSessions[session.sessionId].date.getDate(),
-                        )}
-                        /
-                        {JSON.stringify(
-                          attendanceSessions[session.sessionId].date.getMonth(),
-                        )}
-                        /
-                        {JSON.stringify(
-                          attendanceSessions[
-                            session.sessionId
-                          ].date.getFullYear(),
-                        )}
-                      </td>
-                    </tr>
-                  </>
+                  <tr key={"row" + session.id}>
+                    <th key={"member" + session.id} scope="row">
+                      {members[session.memberId].firstName}
+                    </th>
+                    <td key={"session" + session.id}>
+                      {attendanceSessions[session.sessionId].name}
+                    </td>
+                    <td key={"time" + session.id}>
+                      {attendanceSessions[session.sessionId].startTime} -
+                      {attendanceSessions[session.sessionId].endTime}
+                    </td>
+                    <td key={"attendance" + session.id}>{session.status}</td>
+                    <td key={"date" + session.id}>
+                      {
+                        dayNames[
+                          JSON.stringify(
+                            attendanceSessions[session.sessionId].date.getDay(),
+                          )
+                        ]
+                      }{" "}
+                      |{" "}
+                      {JSON.stringify(
+                        attendanceSessions[session.sessionId].date.getDate(),
+                      )}
+                      /
+                      {JSON.stringify(
+                        attendanceSessions[session.sessionId].date.getMonth(),
+                      )}
+                      /
+                      {JSON.stringify(
+                        attendanceSessions[
+                          session.sessionId
+                        ].date.getFullYear(),
+                      )}
+                    </td>
+                  </tr>
                 );
               })}
             </tbody>
