@@ -6,30 +6,25 @@ import TableHead from "@mui/material/TableHead";
 import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 
+import Link from "next/link";
+
 export default function BasicTable(data) {
-  function createData(
-    id,
-    firstName,
-    lastName,
-    email,
-    phone,
-    memberNumber,
-    joinedDate,
-  ) {
-    return { id, firstName, lastName, email, phone, memberNumber, joinedDate };
+  function createData(id, name, email, phone, memberNumber, joinedDate) {
+    return { id, name, email, phone, memberNumber, joinedDate };
   }
 
   const memberData = data.members.map((member) => {
     return createData(
       member.id,
-      member.firstName,
-      member.lastName,
+      member.firstName + " " + member.lastName,
       member.email,
       member.phone,
       member.memberNumber,
       member.joinedDate,
     );
   });
+
+  console.log(memberData);
 
   return (
     <TableContainer component={Paper}>
@@ -41,6 +36,7 @@ export default function BasicTable(data) {
             <TableCell align="right">Email</TableCell>
             <TableCell align="right">Phone</TableCell>
             <TableCell align="right">Joined Date</TableCell>
+            <TableCell align="right">Actions</TableCell>
           </TableRow>
         </TableHead>
         <TableBody>
@@ -50,7 +46,7 @@ export default function BasicTable(data) {
               sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
             >
               <TableCell component="th" scope="row">
-                {d.firstName} {d.lastName}
+                {d.name}
               </TableCell>
               <TableCell align="right">
                 {d.id} | {d.memberNumber}
@@ -58,7 +54,22 @@ export default function BasicTable(data) {
               <TableCell align="right">{d.email}</TableCell>
               <TableCell align="right">{d.phone}</TableCell>
               <TableCell align="right">
-                {d.joinedDate.toLocaleDateString()}
+                {d.joinedDate.toISOString().slice(0, 10)}
+              </TableCell>
+              <TableCell align="right">
+                <Link
+                  href={`/members/${d.id}`}
+                  className="text-emerald-600 hover:text-white hover:text-shadow-emerald-600 hover:text-shadow-sm"
+                >
+                  View
+                </Link>
+                {" | "}
+                <Link
+                  href={`/members/${d.id}/edit`}
+                  className="text-emerald-600 hover:text-white hover:text-shadow-emerald-600 hover:text-shadow-sm"
+                >
+                  Edit
+                </Link>
               </TableCell>
             </TableRow>
           ))}

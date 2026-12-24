@@ -11,7 +11,7 @@ export default function MembersPage() {
 
         <Link
           className="w-1/3 px-4 text-end text-emerald-600"
-          href="/add-members"
+          href="/members/add"
           variant="text"
         >
           + Add Member
