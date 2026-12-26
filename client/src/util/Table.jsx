@@ -24,10 +24,8 @@ export default function BasicTable(data) {
     );
   });
 
-  console.log(memberData);
-
   return (
-    <TableContainer component={Paper}>
+    <TableContainer className="col-start-1 col-end-3" component={Paper}>
       <Table sx={{ minWidth: 650 }} aria-label="simple table">
         <TableHead>
           <TableRow>
