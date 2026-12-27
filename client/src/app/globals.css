@@ -36,6 +36,9 @@ p {
   font-size: 18px;
 }
 
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1) brightness(1);
+}
 /* 
 IMPORTANT COLOURS:
 - Emerald Green (600): #10B981 (used for text buttons, highlights, and accents)

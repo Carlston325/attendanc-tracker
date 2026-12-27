@@ -35,23 +35,26 @@ export default function Header() {
 
       {title !== "Dashboard" && (
         <select
-          className="rounded-md border border-zinc-500 shadow-sm shadow-emerald-500 px-3 py-2 text-emerald-500"
+          className="rounded-md border border-zinc-500 shadow-sm shadow-emerald-500 px-3 py-2 text-emerald-500 hover:cursor-pointer"
           value={selectedNavigationPath}
           onChange={handleNavigation}
         >
-          <option className="text-black" value="/">
+          <option className="text-black hover:cursor-pointer" value="/">
             Dashboard
           </option>
-          <option className="text-black" value="/members">
+          <option className="text-black hover:cursor-pointer" value="/members">
             Members
           </option>
-          <option className="text-black" value="/attendance">
+          <option
+            className="text-black hover:cursor-pointer"
+            value="/attendance"
+          >
             Attendance
           </option>
-          <option className="text-black" value="/reports">
+          <option className="text-black hover:cursor-pointer" value="/reports">
             Reports
           </option>
-          <option className="text-black" value="/users">
+          <option className="text-black hover:cursor-pointer" value="/users">
             Profile
           </option>
         </select>

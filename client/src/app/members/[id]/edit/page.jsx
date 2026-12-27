@@ -53,7 +53,8 @@ export default function EditMemberPage() {
         <label className="grid gap-2">
           First name
           <input
-            className="rounded-md border px-3 py-2"
+            required
+            className="rounded-md border px-3 py-2 invalid:border-red-800 invalid:text-red-400"
             value={member.firstName}
             onChange={(event) => updateMember("firstName", event.target.value)}
           />
@@ -62,7 +63,7 @@ export default function EditMemberPage() {
         <label className="grid gap-2">
           Last name
           <input
-            className="rounded-md border px-3 py-2"
+            className="rounded-md border px-3 py-2 invalid:border-red-800"
             value={member.lastName}
             onChange={(event) => updateMember("lastName", event.target.value)}
           />
@@ -71,7 +72,7 @@ export default function EditMemberPage() {
         <label className="grid gap-2">
           Email
           <input
-            className="rounded-md border px-3 py-2"
+            className="rounded-md border px-3 py-2 invalid:border-red-800"
             type="email"
             value={member.email}
             onChange={(event) => updateMember("email", event.target.value)}
@@ -81,7 +82,7 @@ export default function EditMemberPage() {
         <label className="grid gap-2">
           Phone
           <input
-            className="rounded-md border px-3 py-2"
+            className="rounded-md border px-3 py-2 invalid:border-red-800"
             value={member.phone}
             onChange={(event) => updateMember("phone", event.target.value)}
           />
@@ -90,6 +91,7 @@ export default function EditMemberPage() {
         <label className="grid gap-2">
           Member number
           <input
+            disabled
             className="rounded-md border px-3 py-2"
             value={member.memberNumber}
             onChange={(event) =>
