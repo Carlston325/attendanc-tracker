@@ -8,12 +8,12 @@ import Paper from "@mui/material/Paper";
 
 import Link from "next/link";
 
-export default function BasicTable(data) {
+export default function BasicTable({ members, isFor }) {
   function createData(id, name, email, phone, memberNumber, joinedDate) {
     return { id, name, email, phone, memberNumber, joinedDate };
   }
 
-  const memberData = data.members.map((member) => {
+  const memberData = members.map((member) => {
     return createData(
       member.id,
       member.firstName + " " + member.lastName,
@@ -27,51 +27,81 @@ export default function BasicTable(data) {
   return (
     <TableContainer className="col-start-1 col-end-3" component={Paper}>
       <Table sx={{ minWidth: 650 }} aria-label="simple table">
-        <TableHead>
-          <TableRow>
-            <TableCell>Name</TableCell>
-            <TableCell align="right">Member Id</TableCell>
-            <TableCell align="right">Email</TableCell>
-            <TableCell align="right">Phone</TableCell>
-            <TableCell align="right">Joined Date</TableCell>
-            <TableCell align="right">Actions</TableCell>
-          </TableRow>
-        </TableHead>
-        <TableBody>
-          {memberData.map((d) => (
-            <TableRow
-              key={d.id}
-              sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
-            >
-              <TableCell component="th" scope="row">
-                {d.name}
-              </TableCell>
-              <TableCell align="right">
-                {d.id} | {d.memberNumber}
-              </TableCell>
-              <TableCell align="right">{d.email}</TableCell>
-              <TableCell align="right">{d.phone}</TableCell>
-              <TableCell align="right">
-                {d.joinedDate.toISOString().slice(0, 10)}
-              </TableCell>
-              <TableCell align="right">
-                <Link
-                  href={`/members/${d.id}`}
-                  className="text-emerald-600 hover:text-white hover:text-shadow-emerald-600 hover:text-shadow-sm"
+        {isFor === "recordAttendance" && (
+          <>
+            <TableHead>
+              <TableRow>
+                <TableCell>Name</TableCell>
+                <TableCell align="right">Member Id</TableCell>
+                <TableCell align="right">Joined Date</TableCell>
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              {memberData.map((d) => (
+                <TableRow
+                  key={d.id}
+                  sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
                 >
-                  View
-                </Link>
-                {" | "}
-                <Link
-                  href={`/members/${d.id}/edit`}
-                  className="text-emerald-600 hover:text-white hover:text-shadow-emerald-600 hover:text-shadow-sm"
+                  <TableCell component="th" scope="row">
+                    {d.name}
+                  </TableCell>
+                  <TableCell align="right">{d.memberNumber}</TableCell>
+                  <TableCell align="right">
+                    {d.joinedDate.toISOString().slice(0, 10)}
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </>
+        )}
+
+        {isFor === "membersPage" && (
+          <>
+            <TableHead>
+              <TableRow>
+                <TableCell>Name</TableCell>
+                <TableCell align="right">Member Id</TableCell>
+                <TableCell align="right">Email</TableCell>
+                <TableCell align="right">Phone</TableCell>
+                <TableCell align="right">Joined Date</TableCell>
+                <TableCell align="right">Actions</TableCell>
+              </TableRow>
+            </TableHead>
+            <TableBody>
+              {memberData.map((d) => (
+                <TableRow
+                  key={d.id}
+                  sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
                 >
-                  Edit
-                </Link>
-              </TableCell>
-            </TableRow>
-          ))}
-        </TableBody>
+                  <TableCell component="th" scope="row">
+                    {d.name}
+                  </TableCell>
+                  <TableCell align="right">{d.memberNumber}</TableCell>
+                  <TableCell align="right">{d.email}</TableCell>
+                  <TableCell align="right">{d.phone}</TableCell>
+                  <TableCell align="right">
+                    {d.joinedDate.toISOString().slice(0, 10)}
+                  </TableCell>
+                  <TableCell align="right">
+                    <Link
+                      href={`/members/${d.id}`}
+                      className="text-emerald-600 hover:text-white hover:text-shadow-emerald-600 hover:text-shadow-sm"
+                    >
+                      View
+                    </Link>
+                    {" | "}
+                    <Link
+                      href={`/members/${d.id}/edit`}
+                      className="text-emerald-600 hover:text-white hover:text-shadow-emerald-600 hover:text-shadow-sm"
+                    >
+                      Edit
+                    </Link>
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </>
+        )}
       </Table>
     </TableContainer>
   );

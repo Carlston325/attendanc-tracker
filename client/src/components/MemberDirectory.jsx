@@ -4,7 +4,7 @@ import { useState } from "react";
 
 import Table from "@/util/Table";
 
-export default function MemberDirectory({ members }) {
+export default function MemberDirectory({ members, isFor }) {
   const [query, setQuery] = useState("");
 
   const filteredMembers = members.filter((member) => {
@@ -15,8 +15,6 @@ export default function MemberDirectory({ members }) {
     ]
       .join(" ")
       .toLowerCase();
-
-    console.log(searchableText.includes(query.trim().toLowerCase()));
 
     return searchableText.includes(query.trim().toLowerCase());
   });
@@ -29,7 +27,7 @@ export default function MemberDirectory({ members }) {
         placeholder="Member Search"
         onChange={(event) => setQuery(event.target.value)}
       />
-      <Table members={filteredMembers} />
+      <Table members={filteredMembers} isFor={isFor} />
     </>
   );
 }

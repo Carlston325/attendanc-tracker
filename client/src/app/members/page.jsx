@@ -1,7 +1,7 @@
 import { Link } from "@mui/material";
 
 import { members } from "@/db";
-import MemberSearch from "@/components/MemberDirectory";
+import MemberDirectory from "@/components/MemberDirectory";
 
 export default function MembersPage() {
   return (
@@ -15,7 +15,7 @@ export default function MembersPage() {
           + Add Member
         </Link>
 
-        <MemberSearch members={members} />
+        <MemberDirectory members={members} isFor="membersPage" />
       </div>
     </main>
   );

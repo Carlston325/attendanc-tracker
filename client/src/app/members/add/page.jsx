@@ -102,13 +102,13 @@ export default function AddMembersPage() {
         )}
         <div className="w-full flex gap-2 items-center ">
           <Link
-            className="w-full mt-2 px-4 py-3 rounded-md bg-white font-semibold text-emerald-700 text-center"
+            className="w-full mt-2 px-4 py-3 rounded-md bg-white font-semibold text-emerald-700 text-center hover:bg-white/90"
             href={`/members`}
           >
             Cancel
           </Link>
           <button
-            className="w-full mt-2 px-4 py-3 rounded-md bg-emerald-700 font-semibold text-white hover:cursor-pointer"
+            className="w-full mt-2 px-4 py-3 rounded-md bg-emerald-600 font-semibold text-white hover:cursor-pointer hover:bg-emerald-700"
             type="submit"
           >
             Save Changes
