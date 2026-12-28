@@ -65,7 +65,7 @@ export default function CreateRecord() {
 
         <div>
           <label>Select Member</label>
-          <MemberDirectory members={members} isFor="recordAttendance" />
+          <MemberDirectory members={members} />
         </div>
 
         {saved && (

@@ -7,8 +7,20 @@ import TableRow from "@mui/material/TableRow";
 import Paper from "@mui/material/Paper";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
-export default function BasicTable({ members, isFor }) {
+export default function BasicTable({ members }) {
+  console.log(members);
+
+  const titles = {
+    "/members": "Members",
+    "/attendance": "Attendance",
+  };
+  const pathname = usePathname();
+  const pathSegments = pathname.split("/").filter(Boolean);
+  const parentPath = pathSegments.length > 1 ? `/${pathSegments[0]}` : pathname;
+  const title = titles[pathname] ?? titles[parentPath];
+
   function createData(id, name, email, phone, memberNumber, joinedDate) {
     return { id, name, email, phone, memberNumber, joinedDate };
   }
@@ -27,13 +39,13 @@ export default function BasicTable({ members, isFor }) {
   return (
     <TableContainer className="col-start-1 col-end-3" component={Paper}>
       <Table sx={{ minWidth: 650 }} aria-label="simple table">
-        {isFor === "recordAttendance" && (
+        {title === "Attendance" && (
           <>
             <TableHead>
               <TableRow>
-                <TableCell>Name</TableCell>
+                <TableCell>First Name</TableCell>
+                <TableCell>Last Name</TableCell>
                 <TableCell align="right">Member Id</TableCell>
-                <TableCell align="right">Joined Date</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
@@ -43,19 +55,19 @@ export default function BasicTable({ members, isFor }) {
                   sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
                 >
                   <TableCell component="th" scope="row">
-                    {d.name}
+                    {memberData[0].name.split(" ")[0]}
+                  </TableCell>
+                  <TableCell component="th" scope="row">
+                    {memberData[0].name.split(" ")[1]}
                   </TableCell>
                   <TableCell align="right">{d.memberNumber}</TableCell>
-                  <TableCell align="right">
-                    {d.joinedDate.toISOString().slice(0, 10)}
-                  </TableCell>
                 </TableRow>
               ))}
             </TableBody>
           </>
         )}
 
-        {isFor === "membersPage" && (
+        {title === "Members" && (
           <>
             <TableHead>
               <TableRow>

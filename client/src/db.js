@@ -41,7 +41,7 @@ export const members = [
     lastName: "Doe",
     email: "member1.doe@example.com",
     phone: "123-456-7890",
-    memberNumber: "M001",
+    memberNumber: "0001",
     joinedDate: new Date("2023-01-01"),
   },
   {
@@ -50,7 +50,7 @@ export const members = [
     lastName: "Doe",
     email: "member2.doe@example.com",
     phone: "123-456-7890",
-    memberNumber: "M002",
+    memberNumber: "0002",
     joinedDate: new Date("2023-02-01"),
   },
   {
@@ -59,7 +59,7 @@ export const members = [
     lastName: "Doe",
     email: "member3.doe@example.com",
     phone: "123-456-7890",
-    memberNumber: "M003",
+    memberNumber: "0003",
     joinedDate: new Date("2023-03-01"),
   },
 ];

@@ -15,7 +15,7 @@ export default function MembersPage() {
           + Add Member
         </Link>
 
-        <MemberDirectory members={members} isFor="membersPage" />
+        <MemberDirectory members={members} />
       </div>
     </main>
   );

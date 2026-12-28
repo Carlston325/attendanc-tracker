@@ -36,7 +36,7 @@ p {
   font-size: 18px;
 }
 
-input::placeholder {
+/* input::placeholder {
   color: #ffffff;
 }
 
@@ -46,7 +46,7 @@ input[type="date"]::-webkit-calendar-picker-indicator {
 
 input[type="time"]::-webkit-calendar-picker-indicator {
   filter: invert(1) brightness(1);
-}
+} */
 
 /* 
 IMPORTANT COLOURS:
