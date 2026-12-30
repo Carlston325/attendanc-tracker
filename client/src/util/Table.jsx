@@ -10,8 +10,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 export default function BasicTable({ members }) {
-  console.log(members);
-
   const titles = {
     "/members": "Members",
     "/attendance": "Attendance",
@@ -43,26 +41,67 @@ export default function BasicTable({ members }) {
           <>
             <TableHead>
               <TableRow>
-                <TableCell>First Name</TableCell>
-                <TableCell>Last Name</TableCell>
-                <TableCell align="right">Member Id</TableCell>
+                <TableCell>Selected Members</TableCell>
+                <TableCell>Number</TableCell>
+                <TableCell>Status</TableCell>
               </TableRow>
             </TableHead>
             <TableBody>
-              {memberData.map((d) => (
-                <TableRow
-                  key={d.id}
-                  sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
-                >
-                  <TableCell component="th" scope="row">
-                    {memberData[0].name.split(" ")[0]}
+              {memberData.length === 0 ? (
+                <TableRow>
+                  <TableCell colSpan={3} align="center">
+                    No members selected
                   </TableCell>
-                  <TableCell component="th" scope="row">
-                    {memberData[0].name.split(" ")[1]}
-                  </TableCell>
-                  <TableCell align="right">{d.memberNumber}</TableCell>
                 </TableRow>
-              ))}
+              ) : (
+                memberData.map((d) => (
+                  <TableRow
+                    key={d.id}
+                    sx={{ "&:last-child td, &:last-child th": { border: 0 } }}
+                  >
+                    <TableCell component="th" scope="row">
+                      {d.name}
+                    </TableCell>
+                    <TableCell align="left">{d.memberNumber}</TableCell>
+                    <TableCell align="left">
+                      <label for="status" className="flex gap-2">
+                        Present
+                        <input
+                          id="presentStatusCheckbox"
+                          name="status"
+                          type="checkbox"
+                          value="present"
+                          onChange={(event) => console.log(event.target.value)}
+                        />
+                      </label>
+                    </TableCell>
+                    <TableCell align="left">
+                      <label for="status" className="flex gap-2">
+                        Late
+                        <input
+                          id="lateStatusCheckbox"
+                          name="status"
+                          type="checkbox"
+                          value="late"
+                          onChange={(event) => console.log(event.target.value)}
+                        />
+                      </label>
+                    </TableCell>
+                    <TableCell align="left">
+                      <label for="status" className="flex gap-2">
+                        Present
+                        <input
+                          id="absentStatusCheckbox"
+                          name="status"
+                          type="checkbox"
+                          value="absent"
+                          onChange={(event) => console.log(event.target.value)}
+                        />
+                      </label>
+                    </TableCell>
+                  </TableRow>
+                ))
+              )}
             </TableBody>
           </>
         )}

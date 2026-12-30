@@ -29,7 +29,7 @@ export default function Header() {
 
   return (
     <header className="flex items-center justify-between border-b p-4">
-      <h1 className="text-5xl text-shadow-sm/100 text-shadow-emerald-500 font-bold max-sm:text-xl font-mono">
+      <h1 className="text-shadow-sm/100 text-shadow-emerald-500 font-bold max-sm:text-xl font-mono">
         {title}
       </h1>
 
