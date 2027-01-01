@@ -16,6 +16,7 @@ export default function MemberDirectory({ members }) {
   const parentPath = pathSegments.length > 1 ? `/${pathSegments[0]}` : pathname;
   const title = titles[pathname] ?? titles[parentPath];
 
+  // Members
   const [query, setQuery] = useState("");
   const filteredMembers = members.filter((member) => {
     const searchableText = [
@@ -53,6 +54,9 @@ export default function MemberDirectory({ members }) {
     setSelectedMembers((currentMembers) => [...currentMembers, member]);
     setAddMembers("");
   }
+
+  // Send Record to Backend
+  const [sendRecord, setPassRecord] = useState({});
 
   return (
     <>

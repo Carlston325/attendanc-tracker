@@ -16,10 +16,11 @@ export default function Attendance() {
 
   return (
     <main className="w-full h-svh gap-6 grid grid-cols-2 grid-rows-4 items-center justify-between py-20 px-14 bg-white dark:bg-black sm:items-start">
-      <h2 className="w-full col-start-1 col-end-3 row-start-1 row-end-2 text-center">
-        Manage Attendance Sessoin and Existing Records
-      </h2>
-
+      <div className="size-full pb-4 flex justify-center items-end col-start-1 col-end-3 row-start-1 row-end-2">
+        <h3 className="text-center">
+          Create Attendance Sessions and Manage Existing Records
+        </h3>
+      </div>
       <Link
         style={divStyle}
         className="row-start-2 row-end-4"

@@ -1,77 +1,85 @@
 "use client";
 
 import { Link } from "@mui/material";
-import { members } from "@/db";
+import { members, attendanceSessions } from "@/db";
 import { useState } from "react";
 import MemberDirectory from "@/components/MemberDirectory";
 
 export default function CreateRecord() {
-  const [saved, setSaved] = useState(false);
-  const [session, setSession] = useState("");
+  // Session Creation
+  const [sessionInfo, setSessionInfo] = useState({
+    name: "",
+    date: "",
+    startTime: "",
+    endTime: "",
+  });
 
-  function handleSessionChange(e) {
-    const { value, name } = e.target;
-
-    setSaved(false);
-    setSession((preValue) => ({
-      ...preValue,
-      [name]: value,
-    }));
+  const [sessionCreated, setSessionCreated] = useState(false);
+  function handleSessionCreationSubmit(event) {
+    event.preventDefault();
+    console.log("Session Info:", sessionInfo);
+    setSessionCreated(true);
   }
+
+  // Save Attendance Record
+  const [saved, setSaved] = useState(false);
 
   function handleSubmit(event, info) {
     event.preventDefault();
     // Send New Member from here to backend (database)
-    console.log(newMember);
+
     setSaved(true);
   }
 
   return (
-    <main className="gap-6 flex flex-col flex-1 w-full items-center justify-between py-20 px-14 bg-white dark:bg-black sm:items-start">
-      <div className="w-full grid grid-cols-2 grid-rows-2 gap-2 items-center justify-around">
-        <h2 className="w-full row-start-1 col-start-1 col-end-3 text-center">
-          Create New Attendance Record
-        </h2>
-        <Link
-          className="w-full row-start-2 col-start-1 text-start"
-          href="/attendance"
-        >
+    <main className="gap-2 flex flex-col flex-1 w-full h-screen items-center justify-center py-20 px-14 bg-white dark:bg-black sm:items-start">
+      <h2 className="w-full p-2 row-start-1 col-start-1 col-end-3 text-center">
+        Create New Attendance Record
+      </h2>
+      <div className="w-full h-full grid grid-cols-2 gap-2 items-center justify-around">
+        <Link className="w-full col-start-1 text-start" href="/attendance">
           Back to Attendance
         </Link>
         <Link
-          className="w-full row-start-2 col-start-2 text-end"
+          className="w-full col-start-2 text-end"
           href="/attendance/history"
         >
           View History
         </Link>
       </div>
-      <form className="w-full grid gap-4" onSubmit={handleSubmit}>
-        <label htmlFor="name" className="grid gap-2 w-full">
-          Enter Session Name:
-          <input
-            placeholder="Session Name"
-            required
-            className="rounded-md border px-3 py-2"
-            type="text"
-            name="name"
-            onChange={handleSessionChange}
-          />
-        </label>
 
-        <label className="grid gap-2">
-          Date:
-          <input
-            placeholder="Enter Date"
-            required
-            className="rounded-md border px-3 py-2"
-            type="date"
-            name="date"
-            onChange={handleSessionChange}
-          />
-        </label>
-
-        <div className="w-full flex gap-2">
-          <label htmlFor="startTime" className="grid gap-2 w-full">
+      {!sessionCreated && (
+        <form
+          onSubmit={handleSessionCreationSubmit}
+          className="w-full h-dvh grid gap-6 content-start"
+        >
+          <label className="grid gap-2">
+            Enter Session Name:
+            <input
+              placeholder="Enter Session Name"
+              required
+              className="rounded-md border px-3 py-2"
+              type="text"
+              name="sessionName"
+              onChange={(e) =>
+                setSessionInfo({ ...sessionInfo, name: e.target.value })
+              }
+            />
+          </label>
+          <label className="grid gap-2">
+            Session Date:
+            <input
+              placeholder="Select Session Date"
+              required
+              className="rounded-md border px-3 py-2"
+              type="date"
+              name="createdDate"
+              onChange={(e) =>
+                setSessionInfo({ ...sessionInfo, date: e.target.value })
+              }
+            />
+          </label>
+          <label className="grid gap-2">
             Start Time:
             <input
               placeholder="Select Session Start Time"
@@ -79,48 +87,71 @@ export default function CreateRecord() {
               className="rounded-md border px-3 py-2"
               type="time"
               name="startTime"
-              onChange={handleSessionChange}
+              onChange={(e) =>
+                setSessionInfo({ ...sessionInfo, startTime: e.target.value })
+              }
             />
           </label>
-
-          <label className="grid gap-2 w-full">
-            End Time
+          <label className="grid gap-2">
+            End Time:
             <input
               placeholder="Select Session End Time"
               required
-              className="rounded-md bo rder px-3 py-2"
+              className="rounded-md border px-3 py-2"
               type="time"
-              name="email"
-              onChange={handleSessionChange}
+              name="endTime"
+              onChange={(e) =>
+                setSessionInfo({ ...sessionInfo, endTime: e.target.value })
+              }
             />
           </label>
-        </div>
-        {session && <p>{session.name}</p>}
-        <div>
-          <label>Select Member</label>
-          <MemberDirectory members={members} />
-        </div>
-
-        {saved && (
-          <p className="rounded-md bg-emerald-50 px-3 py-2 text-emerald-700">
-            Member changes saved.
-          </p>
-        )}
-        <div className="w-full flex gap-2 items-center ">
-          <Link
-            className="w-full mt-2 px-4 py-3 rounded-md bg-white font-semibold text-emerald-700 text-center hover:bg-white/90"
-            href={`/attendance`}
-          >
-            Cancel
-          </Link>
           <button
-            className="w-full mt-2 px-4 py-3 rounded-md bg-emerald-600 font-semibold text-white hover:cursor-pointer hover:bg-emerald-700"
+            className="w-full mt-2 px-4 py-3 rounded-md bg-emerald-600 font-semibold text-white hover:text-shadow-zinc hover:text-shadow-xs/90 hover:cursor-pointer hover:bg-emerald-700"
             type="submit"
           >
-            Save Attendance
+            Create Session
           </button>
-        </div>
-      </form>
+        </form>
+      )}
+      {sessionCreated && (
+        <form
+          className="w-full h-dvh grid gap-6 content-start"
+          onSubmit={handleSubmit}
+        >
+          <>
+            <button
+              className="w-full mt-2 px-4 py-3 rounded-md bg-emerald-600 font-semibold text-white hover:text-shadow-zinc hover:text-shadow-xs/90 hover:cursor-pointer hover:bg-emerald-700"
+              type="button"
+              onClick={() => setSessionCreated(false)}
+            >
+              Edit Session Info
+            </button>
+            <div className="w-full h-max static">
+              <label>Select Member</label>
+              <MemberDirectory members={members} passedSession={sessionInfo} />
+            </div>
+            {saved && (
+              <p className="rounded-md bg-emerald-50 px-3 py-2 text-emerald-700">
+                Member changes saved.
+              </p>
+            )}
+            <div className="w-full h-max static flex gap-2 items-center ">
+              <Link
+                className="w-full mt-2 px-4 py-3 rounded-md bg-white font-semibold text-emerald-700 text-center hover:bg-white/90"
+                href={`/attendance`}
+              >
+                Cancel
+              </Link>
+              <button
+                className="w-full mt-2 px-4 py-3 rounded-md bg-emerald-600 font-semibold text-white hover:text-shadow-zinc hover:text-shadow-xs/90 hover:cursor-pointer hover:bg-emerald-700"
+                type="submit"
+              >
+                Save Attendance
+              </button>
+            </div>
+          </>
+        </form>
+      )}
     </main>
   );
 }
